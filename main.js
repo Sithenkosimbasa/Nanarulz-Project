@@ -1,4 +1,40 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Theme persistence and toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (mode) => {
+    if (mode === "dark") {
+      root.setAttribute("data-theme", "dark");
+      if (themeBtn) {
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttribute("aria-pressed", "true");
+      }
+      if (metaTheme) metaTheme.setAttribute("content", "#0a0a0a");
+    } else {
+      root.removeAttribute("data-theme");
+      if (themeBtn) {
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttribute("aria-pressed", "false");
+      }
+      if (metaTheme) metaTheme.setAttribute("content", "#ffffff");
+    }
+  };
+
+  const saved = localStorage.getItem("nanarulz-theme");
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      localStorage.setItem("nanarulz-theme", next);
+      applyTheme(next);
+    });
+  }
+
   // Mobile nav toggle
   const toggle = document.querySelector(".nav-toggle");
   if (toggle) {
