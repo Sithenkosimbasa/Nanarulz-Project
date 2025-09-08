@@ -1,72 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Barber Website</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">Barber Shop</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="book.html">Book Now</a></li>
-            </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Contact someBarberShop in Cape Town. Reach us for bookings, questions, or feedback." />
+  <meta name="theme-color" content="#0d0d0d" />
+    <title>Contact Us - someBarberShop</title>
+  <link rel="icon" href="image.png" type="image/png" />
+  <meta property="og:title" content="Contact Us - someBarberShop" />
+  <meta property="og:description" content="Reach us for bookings, questions, or feedback." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Us - someBarberShop" />
+  <meta name="twitter:description" content="Reach us for bookings, questions, or feedback." />
+  <meta name="twitter:image" content="image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="someBarberShop home">
+          someBarberShop
+        </a>
+
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav id="primary-nav" class="nav-links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html" class="active" aria-current="page">Contact</a>
+          <a href="book.html" class="btn btn-accent">Book Now</a>
         </nav>
+      </div>
     </header>
 
-    <section class="contact">
-        <h1>Contact Us</h1>
-        <p>If you have any questions or would like to book an appointment, please fill out the form below or reach us at our contact information.</p>
-        
-        <form action="#" method="post">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
-
-            <button type="submit">Send Message</button>
-        </form>
-
-        <div class="contact-info">
-            <h2>Our Contact Information</h2>
-            <p>Email: Nanaruelz@example.com</p>
-            <p>Phone: (27) 634-337-174</p>
-            <p>Address: 112 Long st, Cape Town, HC 12345</p>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <div class="logo">Barber Shop</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="book.html">Book Now</a></li>
-            </ul>
-            <div class="contact-info">
+    <main id="main">
+      <section class="section">
+        <div class="container">
+          <h1 class="contact-title">Get in Touch</h1>
+          <div class="contact-grid">
+            <div class="contact-form-wrapper">
+              <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                  <label for="name">Full Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="e.g. John Doe"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="e.g. john.doe@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    placeholder="Your message..."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-accent btn-submit">
+                  Send Message
+                </button>
+              </form>
+            </div>
+            <div class="contact-info-wrapper">
+              <div class="contact-info-block">
+                <h3>Our Address</h3>
+                <p>112 Long St, Cape Town, 8001</p>
+              </div>
+              <div class="contact-info-block">
+                <h3>Contact Details</h3>
                 <p>Email: Nanaruelz@example.com</p>
                 <p>Phone: (27) 634-337-174</p>
+              </div>
+              <div class="contact-info-block">
+                <h3>Opening Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 7:00 PM</p>
+                <p>Saturday: 9:00 AM - 5:00 PM</p>
+                <p>Sunday: Closed</p>
+              </div>
             </div>
-            <div class="social-links">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
-            </div>
+          </div>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p class="brand small">someBarberShop</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="gallery.html">Gallery</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <p class="small">
+          © <span id="year"></span> someBarberShop. All rights reserved.
+        </p>
+      </div>
     </footer>
-</body>
+  </body>
 </html>

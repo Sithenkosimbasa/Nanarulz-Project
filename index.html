@@ -1,134 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barber Shop</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header>
-        <nav class="navbar">
-            <div class="logo">Barber Shop</div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="book.html" class="btn">Book Now</a></li>
-            </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="someBarberShop in Cape Town: premium haircuts, beard grooming, and easy online booking. See our gallery, services, pricing, and contact info." />
+  <meta name="theme-color" content="#0d0d0d" />
+    <title>someBarberShop — Find Your Perfect Haircut</title>
+  <link rel="icon" href="image.png" type="image/png" />
+  <meta property="og:title" content="someBarberShop — Find Your Perfect Haircut" />
+  <meta property="og:description" content="Premium barbers, modern styles, and simple booking — all in one place." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="someBarberShop — Find Your Perfect Haircut" />
+  <meta name="twitter:description" content="Premium barbers, modern styles, and simple booking — all in one place." />
+  <meta name="twitter:image" content="image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="someBarberShop home">
+          someBarberShop
+        </a>
+
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav id="primary-nav" class="nav-links" aria-label="Primary">
+          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+          <a href="book.html" class="btn btn-accent">Book Now</a>
         </nav>
+      </div>
     </header>
 
-    <section class="hero">
-        <div class="hero-overlay">
-            <h1>Welcome to Our Barber Shop</h1>
-            <p>Your style, our passion.</p>
-            <a href="book.html" class="btn">Get Started</a>
-        </div>
-    </section>
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="dots" aria-hidden="true"></div>
+            <h1>
+              Find your perfect
+              <span class="accent-underline">haircut</span> easily!
+            </h1>
+            <p class="lead">
+              Premium barbers, modern styles, and simple booking — all in one
+              place.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-accent" href="book.html">Find Your Barber</a>
+              <a class="btn btn-ghost" href="gallery.html">See Work</a>
+            </div>
+          </div>
 
-    <section class="about">
-        <div class="about-content">
-            <img src="assets/images/about.jpg" alt="About Us">
-            <div class="about-text">
-                <h2>About Us</h2>
-                <p>We are dedicated to providing the best barbering experience.</p>
-                <a href="services.html" class="btn">Learn More</a>
-            </div>
+          <div class="hero-media">
+            <figure class="media-card media-card--large">
+              <img
+                src="image.png"
+                alt="Client getting a haircut"
+                loading="lazy"
+                id="hero-img-1"
+              />
+              <figcaption>
+                <span>What we do for you</span>
+                <a href="gallery.html" class="link">See video</a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <section class="services">
-        <h2>Our Services</h2>
-        <div class="service-grid">
-            <div class="service-card">
-                <img src="assets/images/haircut.jpg" alt="Haircut">
-                <h3>Haircuts</h3>
-                <p>Classic and modern styles.</p>
-            </div>
-            <div class="service-card">
-                <img src="assets/images/shave.jpg" alt="Shave">
-                <h3>Shaves</h3>
-                <p>Traditional and hot towel shaves.</p>
-            </div>
-            <div class="service-card">
-                <img src="assets/images/beard.jpg" alt="Beard Trim">
-                <h3>Beard Trims</h3>
-                <p>Expert beard grooming.</p>
-            </div>
+      <!-- Quick Services Preview -->
+      <section class="section">
+        <div class="container cards-3">
+          <article class="card">
+            <h3>Haircuts</h3>
+            <p>Classic fades to contemporary cuts tailored to you.</p>
+          </article>
+          <article class="card">
+            <h3>Beard Grooming</h3>
+            <p>Line-ups, trims, and full beard restyles.</p>
+          </article>
+          <article class="card">
+            <h3>Packages</h3>
+            <p>Save with combo deals and loyalty perks.</p>
+          </article>
         </div>
-    </section>
+      </section>
+    </main>
 
-    <section class="gallery">
-        <h2>Gallery</h2>
-        <div class="gallery-grid">
-            <img src="assets/images/gallery1.jpg" alt="Gallery Image 1">
-            <img src="assets/images/gallery2.jpg" alt="Gallery Image 2">
-            <img src="assets/images/gallery3.jpg" alt="Gallery Image 3">
-        </div>
-    </section>
-
-    <section class="pricing">
-        <h2>Pricing</h2>
-        <div class="pricing-cards">
-            <div class="pricing-card">
-                <h3>AdultHaircut</h3>
-                <p>R120</p>
-            </div>
-            <div class="pricing-card">
-                <h3> Kids Haircut</h3>
-                <p>R60</p>
-            </div>
-            <div class="pricing-card">
-                <h3>Beard Trim</h3>
-                <p>R65</p>
-            </div>
-                   <h2>Pricing</h2>
-        <div class="pricing-cards">
-            <div class="pricing-card">
-                <h3>Adult Haircut and Dye</h3>
-                <p>R160</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonials">
-        <h2>What Our Clients Say</h2>
-        <div class="testimonial-carousel">
-            <div class="testimonial">
-                <p>"Best barber in town!"</p>
-                <img src="assets/images/client1.jpg" alt="Client 1">
-            </div>
-            <div class="testimonial">
-                <p>"Always a great experience!"</p>
-                <img src="assets/images/client2.jpg" alt="Client 2">
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">Barber Shop</div>
-            <ul class="footer-nav">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-            <div class="footer-contact">
-                <p>Contact us: (123) 456-7890</p>
-                <p>Email: info@barbershop.com</p>
-            </div>
-            <div class="footer-social">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-            </div>
-        </div>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p class="brand small">someBarberShop</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="gallery.html">Gallery</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <p class="small">
+          © <span id="year"></span> someBarberShop. All rights reserved.
+        </p>
+      </div>
     </footer>
-
-    <script src="js/main.js"></script>
-</body>
+  </body>
 </html>

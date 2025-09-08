@@ -2,9 +2,9 @@
   "name": "barber-website",
   "version": "1.0.0",
   "description": "A modern, minimal barber website inspired by the Barbero Colorlib template.",
-  "main": "src/js/main.js",
+  "main": "main.js",
   "scripts": {
-    "start": "live-server public",
+    "start": "live-server --no-browser=FALSE --port=5500 --open=index.html .",
     "build": "echo 'Build step not defined'",
     "test": "echo 'No tests specified'"
   },
@@ -20,9 +20,9 @@
     "live-server": "^1.2.1"
   },
   "devDependencies": {},
-  "homepage": "https://yourwebsite.com",
+  "homepage": "",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/barber-website.git"
+    "url": ""
   }
 }

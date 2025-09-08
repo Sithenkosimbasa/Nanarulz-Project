@@ -1,87 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Services - Barber Website</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">Barber Logo</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="book.html">Book Now</a></li>
-            </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="someBarberShop services: haircuts, beard trimming, shaving, coloring, styling, and consultations in Cape Town." />
+  <meta name="theme-color" content="#0d0d0d" />
+    <title>Our Services - someBarberShop</title>
+  <link rel="icon" href="image.png" type="image/png" />
+  <meta property="og:title" content="Our Services - someBarberShop" />
+  <meta property="og:description" content="Haircuts, beard trimming, shaving, coloring, styling, and consultations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Services - someBarberShop" />
+  <meta name="twitter:description" content="Haircuts, beard trimming, shaving, coloring, styling, and consultations." />
+  <meta name="twitter:image" content="image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="someBarberShop home">
+          someBarberShop
+        </a>
+
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav id="primary-nav" class="nav-links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="services.html" class="active" aria-current="page">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+          <a href="book.html" class="btn btn-accent">Book Now</a>
         </nav>
+      </div>
     </header>
 
-    <main>
-        <section class="services">
-            <h1>Our Services</h1>
-            <div class="service-grid">
-                <div class="service-card">
-                    <img src="src/assets/images/haircut.jpg" alt="Haircut">
-                    <h2>Haircut</h2>
-                    <p>A stylish haircut tailored to your preferences.</p>
-                </div>
-                <div class="service-card">
-                    <img src="src/assets/images/beard.jpg" alt="Beard Trim">
-                    <h2>Beard Trim</h2>
-                    <p>Keep your beard looking sharp and well-groomed.</p>
-                </div>
-                <div class="service-card">
-                    <img src="src/assets/images/shave.jpg" alt="Shave">
-                    <h2>Shave</h2>
-                    <p>Experience a classic shave with premium products.</p>
-                </div>
-                <div class="service-card">
-                    <img src="src/assets/images/color.jpg" alt="Hair Coloring">
-                    <h2>Hair Coloring</h2>
-                    <p>Add some color to your style with our expert coloring services.</p>
-                </div>
-                <div class="service-card">
-                    <img src="src/assets/images/styling.jpg" alt="Styling">
-                    <h2>Styling</h2>
-                    <p>Professional styling for any occasion.</p>
-                </div>
-                <div class="service-card">
-                    <img src="src/assets/images/consultation.jpg" alt="Consultation">
-                    <h2>Consultation</h2>
-                    <p>Personalized consultation to find your perfect look.</p>
-                </div>
-            </div>
-        </section>
+    <main id="main">
+      <section class="section">
+        <div class="container">
+          <h1 class="services-title">Our Services</h1>
+          <div class="services-grid">
+            <article class="service-card">
+              <img src="assets/images/IMG-20250905-WA0019.jpg" alt="Haircut" />
+              <div class="service-card-content">
+                <h3>Haircut</h3>
+                <p>A stylish haircut tailored to your preferences.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <img
+                src="assets/images/IMG-20250905-WA0020.jpg"
+                alt="Beard Trim"
+              />
+              <div class="service-card-content">
+                <h3>Beard Trim</h3>
+                <p>Keep your beard looking sharp and well-groomed.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <img src="assets/images/IMG-20250905-WA0021.jpg" alt="Shave" />
+              <div class="service-card-content">
+                <h3>Shave</h3>
+                <p>Experience a classic shave with premium products.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <img
+                src="assets/images/IMG-20250905-WA0022.jpg"
+                alt="Hair Coloring"
+              />
+              <div class="service-card-content">
+                <h3>Hair Coloring</h3>
+                <p>
+                  Add some color to your style with our expert coloring
+                  services.
+                </p>
+              </div>
+            </article>
+            <article class="service-card">
+              <img src="assets/images/IMG-20250905-WA0023.jpg" alt="Styling" />
+              <div class="service-card-content">
+                <h3>Styling</h3>
+                <p>Professional styling for any occasion.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <img
+                src="assets/images/IMG-20250905-WA0024.jpg"
+                alt="Consultation"
+              />
+              <div class="service-card-content">
+                <h3>Consultation</h3>
+                <p>Personalized consultation to find your perfect look.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">Barber Logo</div>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="pricing.html">Pricing</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="book.html">Book Now</a></li>
-                </ul>
-            </nav>
-            <div class="contact-info">
-                <p>Contact us: (27) 634-337-174</p>
-                <p>Email: Nanaruelz@example.com</p>
-            </div>
-            <div class="social-links">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">Twitter</a>
-            </div>
-        </div>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p class="brand small">someBarberShop</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="gallery.html">Gallery</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <p class="small">
+          © <span id="year"></span> someBarberShop. All rights reserved.
+        </p>
+      </div>
     </footer>
-</body>
+  </body>
 </html>
