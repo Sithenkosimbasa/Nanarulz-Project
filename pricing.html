@@ -6,15 +6,15 @@
   <meta name="description" content="nanarulz pricing: adult and kid haircuts, beard trims, and dye options in Cape Town." />
   <meta name="theme-color" content="#0d0d0d" />
   <title>Our Pricing - nanarulz</title>
-  <link rel="icon" href="image.png" type="image/png" />
+  <link rel="icon" href="assets/images/banner.jpg" type="image/png" />
   <meta property="og:title" content="Our Pricing - nanarulz" />
   <meta property="og:description" content="Transparent pricing for haircuts, beard trims, and dye services." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="image.png" />
+  <meta property="og:image" content="assets/images/banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Our Pricing - nanarulz" />
   <meta name="twitter:description" content="Transparent pricing for haircuts, beard trims, and dye services." />
-  <meta name="twitter:image" content="image.png" />
+  <meta name="twitter:image" content="assets/images/banner.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,8 +28,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="index.html" aria-label="nanarulz home">
-          nanarulz
+        <a class="brand" href="index.html" aria-label="Exclusive barbers home">
+         Exclusive barbers
         </a>
 
         <button
@@ -54,51 +54,64 @@
         </nav>
       </div>
     </header>
+<section class="section pricing-section" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="pricing-header">
+      <!-- decorative image using your uploaded file path -->
+      <picture class="pricing-hero-img" aria-hidden="true">
+        <source srcset="/assets/images/banner.jpg" />
+        <img src="/assets/images/banner.jpg" alt="" />
+      </picture>
 
-    <main id="main">
-      <section class="section">
-        <div class="container">
-          <h1 class="pricing-title">Our Pricing</h1>
-          <div class="pricing-grid">
-            <div class="pricing-card">
-              <h3 class="pricing-card-title">Adult Haircut</h3>
-              <p class="pricing-card-price">R120</p>
-              <p class="pricing-card-description">
-                Classic haircut with a clean finish.
-              </p>
-              <a href="book.html" class="btn btn-accent">Book Now</a>
-            </div>
-            <div class="pricing-card popular">
-              <p class="popular-badge">Most Popular</p>
-              <h3 class="pricing-card-title">Kids Haircut</h3>
-              <p class="pricing-card-price">R60</p>
-              <p class="pricing-card-description">
-                Fun and stylish cuts for children.
-              </p>
-              <a href="book.html" class="btn btn-accent">Book Now</a>
-            </div>
-            <div class="pricing-card">
-              <h3 class="pricing-card-title">Beard Trim</h3>
-              <p class="pricing-card-price">R65</p>
-              <p class="pricing-card-description">
-                Precision beard trimming and shaping.
-              </p>
-              <a href="book.html" class="btn btn-accent">Book Now</a>
-            </div>
-            <div class="pricing-card">
-              <h3 class="pricing-card-title">Adult Haircut with dye</h3>
-              <p class="pricing-card-price">R180</p>
-              <p class="pricing-card-description">
-                Classic haircut with a stylish dye.
-              </p>
-              <a href="book.html" class="btn btn-accent">Book Now</a>
-            </div>
-            <div class="pricing-card">
-              <h3 class="pricing-card-title">Adult Haircut with own dye</h3>
-              <p class="pricing-card-price">R160</p>
-              <p class="pricing-card-description">
-                Classic haircut with your own dye.
-              </p>
+      <h1 id="pricing-heading" class="pricing-title">Our Pricing</h1>
+      <p class="pricing-sub">Premium cuts and grooming tailored for you — fair prices, exceptional service.</p>
+    </div>
+
+    <div class="pricing-grid" role="list">
+      <article class="pricing-card" role="listitem">
+        <h3 class="pricing-card-title">Adult Haircut</h3>
+        <p class="pricing-card-price">R120</p>
+        <p class="pricing-card-description">Classic haircut with a clean finish.</p>
+        <a href="booking.html" class="btn btn-accent" aria-label="Book Adult Haircut">Book Now</a>
+      </article>
+
+      <article class="pricing-card popular" role="listitem" aria-label="Most popular — Kids Haircut">
+        <span class="popular-badge">Most Popular</span>
+        <h3 class="pricing-card-title">Kids Haircut</h3>
+        <p class="pricing-card-price">R60</p>
+        <p class="pricing-card-description">Fun and stylish cuts for children.</p>
+        <a href="booking.html" class="btn btn-accent" aria-label="Book Kids Haircut">Book Now</a>
+      </article>
+
+      <article class="pricing-card" role="listitem">
+        <h3 class="pricing-card-title">Beard Trim</h3>
+        <p class="pricing-card-price">R65</p>
+        <p class="pricing-card-description">Precision beard trimming and shaping.</p>
+        <a href="booking.html" class="btn btn-accent" aria-label="Book Beard Trim">Book Now</a>
+      </article>
+
+      <article class="pricing-card" role="listitem">
+        <h3 class="pricing-card-title">Adult Haircut with Dye</h3>
+        <p class="pricing-card-price">R180</p>
+        <p class="pricing-card-description">Classic haircut with a stylish dye.</p>
+        <a href="booking.html" class="btn btn-accent" aria-label="Book Adult Haircut with Dye">Book Now</a>
+      </article>
+
+      <article class="pricing-card" role="listitem">
+        <h3 class="pricing-card-title">Adult Haircut with Own Dye</h3>
+        <p class="pricing-card-price">R160</p>
+        <p class="pricing-card-description">Classic haircut using your supplied dye.</p>
+        <a href="booking.html" class="btn btn-accent" aria-label="Book Adult Haircut with Own Dye">Book Now</a>
+      </article>
+    </div>
+
+    <div class="pricing-footer">
+      <p class="small muted">Payments accepted: Crypto (BTC/ETH/USDT), Luno, EFT / Bank transfers.</p>
+      <p class="contact-cta">Questions? Call <a href="tel:0791992513">079 199 2513</a> — Exclusive Barbers, Mphempu Drive, Thohoyandou.</p>
+    </div>
+  </div>
+</section>
+
               <a href="book.html" class="btn btn-accent">Book Now</a>
             </div>
           </div>
@@ -108,7 +121,7 @@
 
     <footer class="site-footer">
       <div class="container footer-grid">
-  <p class="brand small">nanarulz</p>
+  <p class="brand small">Exclusive barbers</p>
         <nav class="footer-links" aria-label="Footer">
           <a href="gallery.html">Gallery</a>
           <a href="services.html">Services</a>
@@ -116,7 +129,7 @@
           <a href="contact.html">Contact</a>
         </nav>
         <p class="small">
-          © <span id="year"></span> nanarulz. All rights reserved.
+          © <span id="year"></span> Exclusive barbers. All rights reserved.
         </p>
       </div>
     </footer>

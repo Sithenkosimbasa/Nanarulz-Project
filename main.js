@@ -1,108 +1,176 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // Theme persistence and toggle
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
+/* main.js
+ - Handles nav toggle, package billing toggle, and subscription modal.
+ - IMPORTANT: the following client-side flow only demonstrates UX.
+ - For real payments: create server endpoints to:
+    * generate payment invoices (crypto) via a provider (Coinbase Commerce, BitPay, CoinGate) OR Luno merchant API
+    * verify payments via webhook before activating membership
+    * handle EFT (bank) confirmations with secure reference numbers
+*/
 
-  const applyTheme = (mode) => {
-    if (mode === "dark") {
-      root.setAttribute("data-theme", "dark");
-      if (themeBtn) {
-        themeBtn.textContent = "Light mode";
-        themeBtn.setAttribute("aria-pressed", "true");
+document.addEventListener('DOMContentLoaded', () => {
+  // footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // nav toggle (mobile)
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('primary-nav');
+  navToggle?.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    navLinks.style.display = expanded ? '' : 'flex';
+  });
+
+  // billing toggle (monthly/yearly)
+  const billingRadios = document.querySelectorAll('input[name="billing"]');
+  const packageCards = document.querySelectorAll('.package');
+
+  function updatePrices() {
+    const billing = document.querySelector('input[name="billing"]:checked')?.value || 'monthly';
+    packageCards.forEach(card => {
+      const monthly = Number(card.dataset.monthly);
+      const yearly = Number(card.dataset.yearly);
+      const amountEl = card.querySelector('.amount');
+      if (billing === 'monthly') {
+        amountEl.textContent = `R${monthly}`;
+        card.querySelector('.pkg-price small').textContent = '/month';
+      } else {
+        amountEl.textContent = `R${yearly}`;
+        card.querySelector('.pkg-price small').textContent = '/year';
       }
-      if (metaTheme) metaTheme.setAttribute("content", "#0a0a0a");
-    } else {
-      root.removeAttribute("data-theme");
-      if (themeBtn) {
-        themeBtn.textContent = "Dark mode";
-        themeBtn.setAttribute("aria-pressed", "false");
-      }
-      if (metaTheme) metaTheme.setAttribute("content", "#ffffff");
-    }
-  };
-
-  const saved = localStorage.getItem("nanarulz-theme");
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved || (prefersDark ? "dark" : "light"));
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const isDark = root.getAttribute("data-theme") === "dark";
-      const next = isDark ? "light" : "dark";
-      localStorage.setItem("nanarulz-theme", next);
-      applyTheme(next);
     });
   }
+  billingRadios.forEach(r => r.addEventListener('change', updatePrices));
+  updatePrices();
 
-  // Mobile nav toggle
-  const toggle = document.querySelector(".nav-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      document.body.classList.toggle("nav-open");
-    });
-  }
+  // Modal logic
+  const subscribeButtons = document.querySelectorAll('.subscribe-btn');
+  const modal = document.getElementById('payment-modal');
+  const modalCloseButtons = modal.querySelectorAll('.modal-close');
+  const selectedPackageEl = document.getElementById('selected-package');
+  const paymentInstructionsEl = document.getElementById('payment-instructions');
+  const modalTitle = document.getElementById('modal-title');
+  let currentPackage = null;
+  let currentAmount = null;
+  let currentBilling = 'monthly';
 
-  // Close menu when clicking a link (mobile)
-  document.querySelectorAll("#primary-nav a").forEach((a) => {
-    a.addEventListener("click", () => {
-      document.body.classList.remove("nav-open");
-      if (toggle) toggle.setAttribute("aria-expanded", "false");
+  subscribeButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const card = e.currentTarget.closest('.package');
+      currentPackage = card.querySelector('.pkg-top h3').textContent.trim();
+      currentBilling = document.querySelector('input[name="billing"]:checked')?.value || 'monthly';
+      currentAmount = currentBilling === 'monthly' ? card.dataset.monthly : card.dataset.yearly;
+      selectedPackageEl.textContent = `${currentPackage} — R${currentAmount} (${currentBilling})`;
+      modalTitle.textContent = `Subscribe — ${currentPackage}`;
+      showModal();
+      renderPaymentInstructions('crypto'); // default method
     });
   });
 
-  // Current year in footer
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Lightbox functionality for the gallery
-  const lightbox = document.getElementById("lightbox");
-  if (lightbox) {
-    const lightboxImg = lightbox.querySelector(".lightbox-img");
-    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
-    const closeBtn = lightbox.querySelector(".lightbox-close");
-    const galleryItems = document.querySelectorAll(".gallery-item");
-
-    galleryItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        const img = item.querySelector("img");
-        const caption = item.querySelector("figcaption");
-
-        lightboxImg.src = img.src;
-        const altText = img.alt;
-        const processedAlt = altText.replace("Haircut style", "").trim();
-        lightboxCaption.textContent = caption
-          ? caption.textContent
-          : processedAlt;
-        lightbox.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden"; // Prevent scrolling background
-      });
+  document.querySelectorAll('input[name="pm"]').forEach(pm => {
+    pm.addEventListener('change', (e) => {
+      renderPaymentInstructions(e.target.value);
     });
+  });
 
-    const closeLightbox = () => {
-      lightbox.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = ""; // Restore scrolling
+  function showModal(){
+    modal.setAttribute('aria-hidden', 'false');
+    // focus first input
+    setTimeout(()=> document.getElementById('subscriber-name').focus(), 120);
+  }
+  function hideModal(){
+    modal.setAttribute('aria-hidden', 'true');
+    document.getElementById('subscribe-form').reset();
+    paymentInstructionsEl.innerHTML = '';
+  }
+  modalCloseButtons.forEach(b => b.addEventListener('click', hideModal));
+  modal.addEventListener('click', (ev) => {
+    if (ev.target === modal) hideModal();
+  });
+
+  // Render payment instructions (demo)
+  function renderPaymentInstructions(method) {
+    // IMPORTANT: Replace addresses and bank details with your real merchant info.
+    if (method === 'crypto') {
+      paymentInstructionsEl.innerHTML = `
+        <strong>Pay with crypto</strong>
+        <p>Send exactly <strong>R${currentAmount}</strong> worth (or choose fixed coin amount shown) to one of our deposit addresses below. After sending, copy TX ID and paste it into the "Notes" field when you confirm so we can verify.</p>
+        <ul>
+          <li>BTC: <code>1NanoBarberBTCExampleAddress123456</code></li>
+          <li>ETH: <code>0xNanoBarberEthExampleAddress123456</code></li>
+          <li>USDT (TRC20): <code>TgNanoBarberTRC20ExampleAddr</code></li>
+        </ul>
+        <p><em>Best practice:</em> use a server invoice provider (Coinbase Commerce / CoinGate / BitPay) to create a real invoice and verify the payment via webhook. Do not rely on client-side confirmation alone.</p>
+      `;
+    } else if (method === 'eft') {
+      paymentInstructionsEl.innerHTML = `
+        <strong>EFT / Bank Transfer</strong>
+        <p>Make payment to the account below. Use the reference <strong>NAN-${Date.now().toString().slice(-6)}</strong> and copy the reference into the confirmation form.</p>
+        <ul>
+          <li>Bank: Example Bank</li>
+          <li>Account name: Nanarulz</li>
+          <li>Account number: <code>1234567890</code></li>
+          <li>Branch code: <code>000000</code></li>
+        </ul>
+        <p>After payment, upload proof (or email it) and wait for manual verification (or implement bank webhook/third-party service to auto-verify).</p>
+      `;
+    } else if (method === 'luno') {
+      paymentInstructionsEl.innerHTML = `
+        <strong>Luno</strong>
+        <p>Open your Luno app or web account and send the amount to our Luno merchant wallet. <br><em>Note:</em> Luno offers merchant integrations — integrate server-side to create invoices and callbacks.</p>
+        <ul>
+          <li>Luno username/merchant ID: <code>nanarulz-merchant-EXAMPLE</code></li>
+          <li>Contact Luno merchant support to get real merchant endpoints and keys.</li>
+        </ul>
+      `;
+    }
+  }
+
+  // Submit subscription form (client-side demo)
+  const subscribeForm = document.getElementById('subscribe-form');
+  subscribeForm.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const form = new FormData(subscribeForm);
+    const pm = form.get('pm') || document.querySelector('input[name="pm"]:checked').value;
+    const payload = {
+      name: form.get('name'),
+      email: form.get('email'),
+      phone: form.get('phone'),
+      package: currentPackage,
+      billing: currentBilling,
+      amount: currentAmount,
+      paymentMethod: pm,
+      timestamp: new Date().toISOString()
     };
 
-    closeBtn.addEventListener("click", closeLightbox);
+    // Demo behaviour:
+    // - In production you would POST payload to your server: /api/subscribe
+    // - Server should create a payment invoice with the chosen provider and return an invoice id or redirect url
+    console.log('SUBSCRIBE DEMO PAYLOAD', payload);
+    alert('Thank you! A payment instruction has been shown. Follow the instructions to complete payment. (Demo only)');
 
-    // Close lightbox when clicking on the background
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
-    });
+    // For demo we'll open a "thank you" flow and keep modal open for manual verification
+    paymentInstructionsEl.insertAdjacentHTML('beforeend', `<p style="margin-top:.6rem;color:lightgreen">Received request — check your inbox for confirmation email (demo).</p>`);
+  });
 
-    // Close lightbox with Escape key
-    document.addEventListener("keydown", (e) => {
-      if (
-        e.key === "Escape" &&
-        lightbox.getAttribute("aria-hidden") === "false"
-      ) {
-        closeLightbox();
-      }
-    });
-  }
+  // accessibility: trap focus inside modal when open (simple)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') hideModal();
+  });
 });
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+navToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+// Example: intercept Book Now clicks to show a modal (demo)
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('.btn.btn-accent');
+  if(!btn) return;
+  // if you keep booking.html navigation, this will not run — remove 'return' to enable modal demo:
+  // e.preventDefault();
+  // showBookingModal(); // implement your modal function
+});
+
